@@ -115,11 +115,9 @@
         });
 
         Object.entries(navLinks).forEach(([id, link]) => {
-            if (link.classList.contains('is-active') && id !== active) {
-                link.classList.remove('is-active');
-            } else if (id === active && !link.classList.contains('is-active')) {
-                link.classList.add('is-active');
-            }
+            link.classList.toggle('is-active', id === active);
+            const mobileLink = document.getElementById('mobile-nav-' + id);
+            if (mobileLink) mobileLink.classList.toggle('is-active', id === active);
         });
     };
 
