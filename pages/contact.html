@@ -5,9 +5,9 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
     <title>聯絡我們 — Salmon4neko Studio 鮭貓工作室</title>
-    <meta name="description" content="透過 Line 官方客服或商務信箱與鮭貓工作室聯繫，歡迎商品開發、活動企劃或品牌合作洽詢。" />
+    <meta name="description" content="透過 Line 官方客服、商務信箱或聯絡電話 02-66270127 與鮭貓工作室聯繫，歡迎商品開發、活動企劃或品牌合作洽詢。電話服務時間為平日 10:00–18:00。" />
     <meta property="og:title" content="聯絡我們 — Salmon4neko Studio 鮭貓工作室" />
-    <meta property="og:description" content="透過 Line 官方客服或商務信箱與鮭貓工作室聯繫。" />
+    <meta property="og:description" content="透過 Line 官方客服、商務信箱或聯絡電話 02-66270127 與鮭貓工作室聯繫。電話服務時間為平日 10:00–18:00。" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://salmon4neko.com/contact" />
     <link rel="icon" type="image/png"
@@ -90,9 +90,8 @@
 
         .s4n-contact-cards-grid {
             display: grid;
-            grid-template-columns: 1fr 1fr;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: 1.75rem;
-            max-width: 760px;
             margin: 0 auto;
         }
 
@@ -136,6 +135,18 @@
         .s4n-channel-email .s4n-contact-channel-icon-wrap {
             background: var(--s4n-primary-pale);
             box-shadow: 0 4px 16px rgba(242, 133, 0,0.2);
+        }
+
+        .s4n-channel-phone .s4n-contact-channel-icon-wrap {
+            background: var(--s4n-primary-pale);
+            box-shadow: 0 4px 16px rgba(242, 133, 0, 0.2);
+        }
+
+        .s4n-channel-phone .s4n-contact-channel-hours {
+            margin-top: 0.5rem;
+            font-size: 0.875rem;
+            line-height: 1.6;
+            color: var(--s4n-text-2);
         }
 
         .s4n-contact-channel-label {
@@ -226,6 +237,19 @@
         }
 
         /* 響應式 */
+        @media (min-width: 641px) and (max-width: 960px) {
+            .s4n-contact-cards-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                max-width: 760px;
+            }
+
+            .s4n-contact-cards-grid .s4n-channel-phone {
+                grid-column: 1 / -1;
+                width: calc((100% - 1.75rem) / 2);
+                justify-self: center;
+            }
+        }
+
         @media (max-width: 640px) {
             .s4n-contact-cards-grid {
                 grid-template-columns: 1fr;
@@ -291,7 +315,7 @@
                 <div class="s4n-section-label">GET IN TOUCH</div>
                 <h2 class="s4n-section-title">選擇聯絡方式</h2>
                 <p class="s4n-section-lead" style="margin: 0 auto;">
-                    我們透過 Line 客服與商務信箱提供即時回應，請選擇您方便的方式聯繫我們。
+                    我們透過 Line 客服、商務信箱與聯絡電話提供回應，請選擇您方便的方式聯繫我們。
                 </p>
             </div>
 
@@ -332,6 +356,27 @@
                             id="contact-email-mailto">寄送郵件</a>
                         <button class="s4n-copy-btn" id="copy-email-btn" aria-label="複製信箱">
                             📋 複製
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 聯絡電話 -->
+                <div class="s4n-contact-channel-card s4n-channel-phone" id="contact-phone-card"
+                    style="cursor:default;">
+                    <div class="s4n-contact-channel-icon-wrap" aria-hidden="true">📞</div>
+                    <div>
+                        <div class="s4n-contact-channel-label">電話客服</div>
+                        <div class="s4n-contact-channel-name">聯絡電話</div>
+                        <div class="s4n-contact-channel-value">02-66270127</div>
+                        <div class="s4n-contact-channel-hours">服務時間：平日 10:00–18:00</div>
+                    </div>
+                    <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-top:auto; padding-top:0.5rem;">
+                        <a href="tel:+886266270127"
+                            class="ts-button s4n-btn s4n-btn-primary"
+                            style="padding:0.45rem 1rem; font-size:0.8125rem;"
+                            id="contact-phone-call">撥打電話</a>
+                        <button class="s4n-copy-btn" id="copy-phone-btn" aria-label="複製電話">
+                            📋 複製電話
                         </button>
                     </div>
                 </div>
@@ -417,6 +462,20 @@
                     setTimeout(function () {
                         copyBtn.textContent = '📋 複製';
                         copyBtn.classList.remove('is-copied');
+                    }, 2000);
+                });
+            });
+        }
+        // 複製電話功能
+        var copyPhoneBtn = document.getElementById('copy-phone-btn');
+        if (copyPhoneBtn) {
+            copyPhoneBtn.addEventListener('click', function () {
+                navigator.clipboard.writeText('02-66270127').then(function () {
+                    copyPhoneBtn.textContent = '✓ 已複製';
+                    copyPhoneBtn.classList.add('is-copied');
+                    setTimeout(function () {
+                        copyPhoneBtn.textContent = '📋 複製電話';
+                        copyPhoneBtn.classList.remove('is-copied');
                     }, 2000);
                 });
             });
